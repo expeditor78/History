@@ -1,18 +1,21 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>История России · 7 класс</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../history.css">
+<title>История России · 7 класс</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../history.css"><link rel="stylesheet" href="russia.css">
 <link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="manifest" href="../manifest.webmanifest">
-<script src="../theme.js"></script>
+<script src="../theme.js"></script><script defer src="russia.js"></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && location.hostname !== 'appassets.androidplatform.net') {
   navigator.serviceWorker.register('../sw.js').catch(() => {});
 }
 </script></head>
 <body data-history-id=""><main class="russia">
-<nav class="russia-links" aria-label="Другие разделы"><a href="../start.html">Все предметы</a> · <a href="../index.html">История Нового времени</a></nav>
+<nav class="russia-links" aria-label="Другие разделы"><a href="../start.html">Все предметы</a> · <a href="../index.html">История Нового времени</a> · <a href="../rus/index.html">Русский язык</a> · <a href="map.html">🗺️ Карта эпохи</a> · <a href="lenta.html">🗓️ Лента времени</a> · <a href="../settings.html">⚙️ Настройки</a></nav>
 <h1>История России · 7 класс</h1>
 <p class="lead">Как Россия стала царством, пережила Смуту и изменилась при первых Романовых — нормальным человеческим языком.</p>
 <p>Выбери параграф. Читай по пунктам или целиком, заглядывай в шпаргалку с датами и терминами, а в конце проверь себя вопросами.</p>
+<div class="hero"><div><b id="r-done">0</b><span>усвоено из 29</span></div><div class="bar big"><i id="r-bar"></i></div></div>
+<div class="quick"><a class="btn" id="r-cont" href="01.html">Начать →</a><a class="btn ghost" href="map.html">🗺️ Карта эпохи</a><a class="btn ghost" href="lenta.html">🗓️ Лента времени</a></div>
+<div class="russia-ach" id="r-ach" hidden></div>
 <nav class="russia-links" aria-label="Главы учебника"><a class="btn ghost" href="#chapter-1">Глава I</a><a class="btn ghost" href="#chapter-2">Глава II</a><a class="btn ghost" href="#chapter-3">Глава III</a></nav>
 <section id="chapter-1">
 <h2>I. Россия в XVI в.</h2>
@@ -21,17 +24,17 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <p>При сыне Грозного, тихом царе Фёдоре Ивановиче, страной фактически правил умный боярин Борис Годунов. Ему удалось остановить хаос, отвоевать у шведов часть крепостей, учредить в России собственное патриаршество и построить десятки новых городов — правда, ценой жёсткого закрепощения крестьян. При всех потрясениях XVI век подарил стране Покровский собор, Смоленскую крепость, Царь-пушку и первые печатные книги. Но смерть бездетного Фёдора в 1598 г. прервала династию московских Рюриковичей и поставила Россию на порог большой беды.</p>
 <details><summary>Проверь себя: Почему XVI век для России оказался одновременно временем великих побед и тяжёлого кризиса?</summary><div class="dbody"><p>В первой половине правления Ивана IV реформы укрепили управление и войско, страна почти вдвое выросла на востоке за счёт Поволжья и начала освоения Сибири, расцвели архитектура, крепостное зодчество и книгопечатание. Но опричные расправы и затяжная Ливонская война против сильных западных соседей истощили казну и разорили крестьян, а гибель царевича Дмитрия и бездетность царя Фёдора оставили трон без прямого наследника.</p></div></details>
 <div class="grid">
-<a class="card" href="01.html"><span class="ct">§ 1–2. Россия в 1533–1547 гг.</span></a>
-<a class="card" href="03.html"><span class="ct">§ 3–4. Начало царствования Ивана IV</span></a>
-<a class="card" href="05.html"><span class="ct">§ 5–6. Русское общество в XVI в.</span></a>
-<a class="card" href="07.html"><span class="ct">§ 7–8. Военные реформы Ивана IV и Избранной рады</span></a>
-<a class="card" href="09.html"><span class="ct">§ 9. Наследники Золотой Орды в середине XVI в.</span></a>
-<a class="card" href="10.html"><span class="ct">§ 10–11. Присоединение Поволжья. Начало Ливонской войны</span></a>
-<a class="card" href="12.html"><span class="ct">§ 12–13. Падение Избранной рады и введение опричнины</span></a>
-<a class="card" href="14.html"><span class="ct">§ 14–15. Завершение эпохи Ивана Грозного</span></a>
-<a class="card" href="16.html"><span class="ct">§ 16–17. Россия при царе Фёдоре Ивановиче</span></a>
-<a class="card" href="18.html"><span class="ct">§ 18. Развитие культуры в XVI в.</span></a>
-<a class="card" href="19.html"><span class="ct">§ 19. Духовная жизнь общества в XVI в.</span></a>
+<a class="card" data-r="russia-01" href="01.html"><span class="ci">🪙</span><span class="ct">§ 1–2. Россия в 1533–1547 гг.</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-03" href="03.html"><span class="ci">👑</span><span class="ct">§ 3–4. Начало царствования Ивана IV</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-05" href="05.html"><span class="ci">🌾</span><span class="ct">§ 5–6. Русское общество в XVI в.</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-07" href="07.html"><span class="ci">🏹</span><span class="ct">§ 7–8. Военные реформы Ивана IV и Избранной рады</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-09" href="09.html"><span class="ci">🐎</span><span class="ct">§ 9. Наследники Золотой Орды в середине XVI в.</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-10" href="10.html"><span class="ci">⚔️</span><span class="ct">§ 10–11. Присоединение Поволжья. Начало Ливонской войны</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-12" href="12.html"><span class="ci">☠️</span><span class="ct">§ 12–13. Падение Избранной рады и введение опричнины</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-14" href="14.html"><span class="ci">🔥</span><span class="ct">§ 14–15. Завершение эпохи Ивана Грозного</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-16" href="16.html"><span class="ci">🔔</span><span class="ct">§ 16–17. Россия при царе Фёдоре Ивановиче</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-18" href="18.html"><span class="ci">🏛️</span><span class="ct">§ 18. Развитие культуры в XVI в.</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-19" href="19.html"><span class="ci">📖</span><span class="ct">§ 19. Духовная жизнь общества в XVI в.</span><span class="badge">Не начато</span></a>
 </div></section>
 <section id="chapter-2">
 <h2>II. Смута в России</h2>
@@ -40,11 +43,11 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <p>Государство едва не исчезло с карты, но в критический момент его спасли сами люди. В 1612 году народное ополчение Минина и Пожарского освободило Москву, в 1613 году Земский собор избрал нового царя — Михаила Романова, а к 1618 году ценой тяжёлых территориальных уступок удалось остановить войны с соседями и начать восстановление страны.</p>
 <details><summary>Проверь себя: Как России удалось выбраться из Смуты?</summary><div class="dbody"><p>Когда государство фактически распалось, инициативу взяли на себя сами жители городов, церковь и служилые люди. Второе ополчение Кузьмы Минина и Дмитрия Пожарского в 1612 году освободило Москву, Земский собор 1613 года избрал компромиссного царя Михаила Романова, а его правительство за несколько лет подавило внутренние мятежи и заключило мир со Швецией (1617) и перемирие с Речью Посполитой (1618).</p></div></details>
 <div class="grid">
-<a class="card" href="20.html"><span class="ct">§ 20. В преддверии грозных испытаний: кризис власти и общества на рубеже XVI–XVII вв.</span></a>
-<a class="card" href="21.html"><span class="ct">§ 21–22. Начало Смуты. Самозванец на троне</span></a>
-<a class="card" href="23.html"><span class="ct">§ 23–24. Апогей Смуты. «Всеконечное разорение»</span></a>
-<a class="card" href="25.html"><span class="ct">§ 25–26. Спасители Отечества</span></a>
-<a class="card" href="27.html"><span class="ct">§ 27–28. Завершение Смуты и иностранной интервенции</span></a>
+<a class="card" data-r="russia-20" href="20.html"><span class="ci">🕯️</span><span class="ct">§ 20. В преддверии грозных испытаний: кризис власти и общества на рубеже XVI–XVII вв.</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-21" href="21.html"><span class="ci">🎭</span><span class="ct">§ 21–22. Начало Смуты. Самозванец на троне</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-23" href="23.html"><span class="ci">💥</span><span class="ct">§ 23–24. Апогей Смуты. «Всеконечное разорение»</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-25" href="25.html"><span class="ci">🛡️</span><span class="ct">§ 25–26. Спасители Отечества</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-27" href="27.html"><span class="ci">🕊️</span><span class="ct">§ 27–28. Завершение Смуты и иностранной интервенции</span><span class="badge">Не начато</span></a>
 </div></section>
 <section id="chapter-3">
 <h2>III. Россия при первых Романовых</h2>
@@ -53,19 +56,20 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 <p>За эти перемены людям приходилось платить дорогую цену: налоги, дороговизна и произвол чиновников выливались в Соляной и Медный бунты и грандиозное восстание Степана Разина, а церковная реформа патриарха Никона расколола общество на сторонников новых обрядов и старообрядцев. При этом Россия вернула Смоленск, воссоединилась с Левобережной Малороссией и Киевом, отменила местничество при Фёдоре Алексеевиче и начала открываться светской культуре — от весёлой сатиры и портретов-парсун до первого царского театра и Славяно-греко-латинской академии.</p>
 <details><summary>Проверь себя: Почему XVII век называют одновременно временем больших перемен и «бунташным веком»?</summary><div class="dbody"><p>Потому что Россия в это столетие стремительно менялась, но эти перемены давались обществу очень болезненно. В стране появлялись первые мануфактуры, полки нового строя, печатные учебники, светская живопись, театр и академия, отменялось местничество, а границы расширились до Тихого океана и закрепили возвращение Смоленска и Левобережья Днепра. Но долгие войны требовали огромных денег: росли налоги, власти вводили неудачные пошлины и медные деньги, Соборное уложение 1649 года окончательно прикрепило крестьян к земле, а церковная реформа задела самую душу верующих. Всё это то и дело выливалось в городские восстания, массовые побеги и мощное казацко-крестьянское движение Степана Разина.</p></div></details>
 <div class="grid">
-<a class="card" href="29.html"><span class="ct">§ 29–30. «Куда соха ходила…» Социально-экономическое развитие России в XVII в.</span></a>
-<a class="card" href="31.html"><span class="ct">§ 31. Сословия в XVII в.: верхи общества</span></a>
-<a class="card" href="32.html"><span class="ct">§ 32. Сословия в XVII в.: низы общества</span></a>
-<a class="card" href="33.html"><span class="ct">§ 33–34. Государственное устройство России в XVII в.</span></a>
-<a class="card" href="35.html"><span class="ct">§ 35. Внутренняя политика царя Алексея Михайловича</span></a>
-<a class="card" href="36.html"><span class="ct">§ 36–37. «Государство правит по своей воле…» На путях к абсолютной монархии</span></a>
-<a class="card" href="38.html"><span class="ct">§ 38–39. Русская церковь в XVII в.</span></a>
-<a class="card" href="40.html"><span class="ct">§ 40–41. Социальное противостояние в XVII в.</span></a>
-<a class="card" href="42.html"><span class="ct">§ 42–43. Внешняя политика России в XVII в.</span></a>
-<a class="card" href="44.html"><span class="ct">§ 44. «Встречь солнцу». Освоение Сибири и Дальнего Востока</span></a>
-<a class="card" href="45.html"><span class="ct">§ 45. Внутренняя политика царя Фёдора Алексеевича</span></a>
-<a class="card" href="46.html"><span class="ct">§ 46–47. Культура России в XVII в.</span></a>
-<a class="card" href="48.html"><span class="ct">§ 48. Мир человека в XVII в.</span></a>
+<a class="card" data-r="russia-29" href="29.html"><span class="ci">⚒️</span><span class="ct">§ 29–30. «Куда соха ходила…» Социально-экономическое развитие России в XVII в.</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-31" href="31.html"><span class="ci">🏰</span><span class="ct">§ 31. Сословия в XVII в.: верхи общества</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-32" href="32.html"><span class="ci">🏡</span><span class="ct">§ 32. Сословия в XVII в.: низы общества</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-33" href="33.html"><span class="ci">⚖️</span><span class="ct">§ 33–34. Государственное устройство России в XVII в.</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-35" href="35.html"><span class="ci">🦅</span><span class="ct">§ 35. Внутренняя политика царя Алексея Михайловича</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-36" href="36.html"><span class="ci">📜</span><span class="ct">§ 36–37. «Государство правит по своей воле…» На путях к абсолютной монархии</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-38" href="38.html"><span class="ci">⛪</span><span class="ct">§ 38–39. Русская церковь в XVII в.</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-40" href="40.html"><span class="ci">⚡</span><span class="ct">§ 40–41. Социальное противостояние в XVII в.</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-42" href="42.html"><span class="ci">🤝</span><span class="ct">§ 42–43. Внешняя политика России в XVII в.</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-44" href="44.html"><span class="ci">🧭</span><span class="ct">§ 44. «Встречь солнцу». Освоение Сибири и Дальнего Востока</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-45" href="45.html"><span class="ci">🎓</span><span class="ct">§ 45. Внутренняя политика царя Фёдора Алексеевича</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-46" href="46.html"><span class="ci">🎨</span><span class="ct">§ 46–47. Культура России в XVII в.</span><span class="badge">Не начато</span></a>
+<a class="card" data-r="russia-48" href="48.html"><span class="ci">🕰️</span><span class="ct">§ 48. Мир человека в XVII в.</span><span class="badge">Не начато</span></a>
 </div></section>
 <footer class="about">Подробный пересказ простым языком по учебнику В. Р. Мединского и А. В. Торкунова «История России», 7 класс, с пояснениями терминов и историческими деталями. Указаны печатные страницы.</footer>
+<script type="application/json" id="russia-index-data">[{"id": "kazan-engineer", "title": "Инженер Свияжска", "icon": "🏰", "href": "10.html", "label": "§ 10–11. Присоединение Поволжья. Начало Ливонской войны"}, {"id": "smuta-savior", "title": "Спаситель Отечества", "icon": "🛡️", "href": "25.html", "label": "§ 25–26. Спасители Отечества"}, {"id": "dezhnev-pioneer", "title": "Встречь солнцу", "icon": "🧭", "href": "44.html", "label": "§ 44. «Встречь солнцу». Освоение Сибири и Дальнего Востока"}]</script>
 </main></body></html>

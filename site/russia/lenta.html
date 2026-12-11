@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лента времени: Россия XVI–XVII вв.</title>
+<link rel="stylesheet" href="../style.css">
+<script src="../theme.js"></script>
+<style>
+body{margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 64px}
+.nav{display:flex;gap:8px 16px;flex-wrap:wrap;margin-bottom:8px}
+.nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
+h1{font-size:26px;line-height:1.2;margin:4px 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip,.tab{font:inherit;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip.on,.tab.on{background:var(--bl);color:#fff;border-color:var(--bl)}
+.axis{position:relative;margin:20px 0 0 64px;padding-left:24px;border-left:3px solid var(--bd)}
+.ev{position:relative;margin:0 0 14px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);cursor:pointer;display:flow-root}
+.ev::before{content:'';position:absolute;left:-34px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.yr{position:absolute;left:-112px;top:14px;width:72px;text-align:right;font-weight:700;font-size:15px;color:var(--tx);line-height:1.2}
+.ev.big{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.ev.big .yr{font-size:17px;color:var(--c)}
+.ev-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ev-body{flex:1;min-width:0}
+.ev-par{display:inline-block;font-size:12.5px;color:var(--tx2);margin-top:4px}
+.hk{margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd);color:var(--tx2);font-size:14.5px;display:none}
+.ev.open .hk{display:block}
+.world{margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--blS);color:var(--tx);font-size:13.5px}
+.known{flex:none;font:inherit;font-size:14px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;min-height:44px;padding:0 12px;cursor:pointer}
+.ev.k{opacity:.65}.ev.k .known{background:var(--grS);border-color:var(--gr);color:var(--gr)}
+.cover{filter:blur(7px);user-select:none}
+.stat{color:var(--tx2);font-size:14px;margin:8px 0}
+.btn{font:inherit;border:0;border-radius:8px;background:var(--bl);color:#fff;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
+.game{border:1px solid var(--bd);border-radius:12px;padding:16px;background:var(--sf);margin-top:12px}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:6px 0;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;min-height:48px;padding:10px 14px;cursor:pointer}
+.opt.ok{background:var(--grS);border-color:var(--gr)}.opt.bad{background:var(--rdS);border-color:var(--rd)}
+@media(max-width:540px){
+  .wrap{padding:12px 12px 56px}
+  h1{font-size:22px}
+  .axis{margin-left:66px;padding-left:20px}
+  .ev::before{left:-29px}
+  .yr{left:-94px;width:62px;font-size:12.5px}
+  .ev.big .yr{font-size:14.5px}
+  .ev-top{flex-direction:column;gap:8px}
+  .known{align-self:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Навигация">
+    <a href="index.html">← История России</a>
+    <a href="map.html">🗺️ Карта эпохи</a>
+    <a href="../lenta.html">🌍 Общая лента</a>
+  </nav>
+  <h1>🗓️ Лента времени: Россия XVI–XVII вв.</h1>
+  <div class="row" id="modes" role="tablist" aria-label="Режим работы">
+    <button class="tab on" data-m="read">Читаем</button>
+    <button class="tab" data-m="test">Прячем события</button>
+    <button class="tab" data-m="game">Игра: когда это было?</button>
+  </div>
+  <div class="row" id="filt" aria-label="Фильтры по главам"></div>
+  <div class="stat" id="stat"></div>
+  <div id="view"></div>
+</div>
+<script>
+(function(){
+var D=[
+  {d:'1535',y:1535,e:'Денежная реформа Елены Глинской: появление единой копейки',h:'Серебряная монета со всадником с копьём — отсюда и слово «копейка» (100 копеек = рубль).',big:false,ch:'Глава I. Россия в XVI в.',p:'§ 1–2'},
+  {d:'1547',y:1547,e:'Венчание Ивана IV на царство; великий пожар и восстание в Москве',h:'16 января 1547 г. — первый русский царь; в июне пожар заставил его начать реформы.',w:'Мир: в Англии в том же году умирает Генрих VIII.',big:true,ch:'Глава I. Россия в XVI в.',p:'§ 3–4'},
+  {d:'1549',y:1549,e:'Созыв первого Земского собора (Собора примирения), начало Избранной рады',h:'Царь, бояре, церковь и служилые люди впервые собрались договариваться о реформах.',big:false,ch:'Глава I. Россия в XVI в.',p:'§ 3–4'},
+  {d:'1550',y:1550,e:'Принятие Судебника Ивана IV и создание стрелецкого войска',h:'«Пять-десят» — ровный полтинник: новый свод законов и первые постоянные стрельцы.',big:true,ch:'Глава I. Россия в XVI в.',p:'§ 3–4, § 7–8'},
+  {d:'1552',y:1552,e:'Взятие Казани русскими войсками (2 октября)',h:'Сначала за 28 дней поставили Свияжск (1551), а в 1552 г. взорвали стену подкопом.',big:true,ch:'Глава I. Россия в XVI в.',p:'§ 10–11'},
+  {d:'1556',y:1556,e:'Присоединение Астрахани, отмена кормлений и Уложение о службе',h:'Весь Волжский путь стал русским; «кормиться» с городов запретили, а дворяне служат «по единому правилу».',big:false,ch:'Глава I. Россия в XVI в.',p:'§ 3–4, § 7–8, § 10–11'},
+  {d:'1558–1583',y:1558,e:'Ливонская война за выход к Балтийскому морю',h:'Четверть века войны против Ливонии, Речи Посполитой и Швеции; завершилась без выхода к морю.',big:false,ch:'Глава I. Россия в XVI в.',p:'§ 10–11, § 14–15'},
+  {d:'1564',y:1564,e:'Выход печатного «Апостола» Ивана Фёдорова и Петра Мстиславца',h:'Первая точно датированная русская печатная книга; через год начнётся опричнина.',big:false,ch:'Глава I. Россия в XVI в.',p:'§ 3–4, § 19'},
+  {d:'1565',y:1565,e:'Введение опричнины Иваном Грозным (1565–1572)',h:'Страна расколота на «опричнину» (особый удел царя) и «земщину».',big:true,ch:'Глава I. Россия в XVI в.',p:'§ 12–13'},
+  {d:'1572',y:1572,e:'Битва при Молодях (победа М. Воротынского над Девлет-Гиреем) и отмена опричнины',h:'После сожжения Москвы в 1571 г. русские полки и «гуляй-город» спасли страну у Молодей.',w:'В это время в мире (1572): Варфоломеевская ночь во Франции (резня гугенотов).',big:true,ch:'Глава I. Россия в XVI в.',p:'§ 12–13'},
+  {d:'1581',y:1581,e:'Введение «заповедных лет» и начало сибирского похода Ермака',h:'Внутри страны крестьянам «заповедали» (запретили) уходить в Юрьев день, а за Уралом Ермак открыл Сибирь.',big:true,ch:'Глава I. Россия в XVI в.',p:'§ 12–13, § 14–15'},
+  {d:'1589',y:1589,e:'Учреждение патриаршества в России (первый патриарх — Иов)',h:'При царе Фёдоре и Борисе Годунове Русская церковь получила собственного патриарха.',big:false,ch:'Глава I. Россия в XVI в.',p:'§ 16–17'},
+  {d:'1598',y:1598,e:'Смерть Фёдора Ивановича (конец Рюриковичей) и избрание Бориса Годунова',h:'Первый выборный царь на Земском соборе — сразу после обрыва династии.',w:'В это время в мире (1598): Нантский эдикт Генриха IV о веротерпимости во Франции.',big:true,ch:'Глава II. Смута в России',p:'§ 16–17, § 20'},
+  {d:'1605',y:1605,e:'Смерть Бориса Годунова и вступление Лжедмитрия I в Москву',h:'После голода 1601–1603 гг. и вторжения 1604 г. самозванец занял трон в июне 1605 г.',big:true,ch:'Глава II. Смута в России',p:'§ 21–22'},
+  {d:'1609–1611',y:1609,e:'Героическая 20-месячная оборона Смоленска воеводой Михаилом Шеиным',h:'Смоленск держал армию польского короля Сигизмунда III, выигрывая время для России.',big:false,ch:'Глава II. Смута в России',p:'§ 23–24, § 25–26'},
+  {d:'1612',y:1612,e:'Освобождение Москвы Вторым ополчением Минина и Пожарского (4 ноября / 22 октября)',h:'«1612 — ополчение в Москве»: победа над гетманом Ходкевичем, взятие Китай-города и Кремля.',big:true,ch:'Глава II. Смута в России',p:'§ 25–26'},
+  {d:'1613',y:1613,e:'Земский собор избирает царём Михаила Фёдоровича Романова',h:'Сразу через год после освобождения Москвы — начало 300-летней династии Романовых.',big:true,ch:'Глава II. Смута в России',p:'§ 27–28'},
+  {d:'1617–1618',y:1617,e:'Столбовский мир со Швецией (1617) и Деулинское перемирие с Польшей (1618)',h:'Тяжёлой ценой вернули Новгород, но уступили Балтику и Смоленск — Смута и интервенция окончены.',w:'В это время в мире (1618): Пражская дефенестрация — начало Тридцатилетней войны.',big:false,ch:'Глава II. Смута в России',p:'§ 27–28'},
+  {d:'1635–1646',y:1635,e:'Строительство 800-километровой Белгородской засечной черты',h:'Огромная линия крепостей, валов и лесных засек прикрыла южные чернозёмы от крымских набегов.',big:false,ch:'Глава III. Россия при первых Романовых',p:'§ 29–30'},
+  {d:'1648',y:1648,e:'Соляной бунт в Москве; плавание Семёна Дежнёва через пролив между Азией и Америкой',h:'В столице — бунт из-за налога на соль; на краю света — кочи Дежнёва огибают Чукотку!',w:'В это время в мире (1648): Вестфальский мир завершает Тридцатилетнюю войну; Богдан Хмельницкий поднимает Малороссию.',big:true,ch:'Глава III. Россия при первых Романовых',p:'§ 35, § 42–44'},
+  {d:'1649',y:1649,e:'Принятие Соборного уложения — окончательное оформление крепостного права',h:'Через год после Соляного бунта Земский собор принял кодекс законов и ввёл бессрочный сыск беглых.',w:'В это время в мире (1649): казнь короля Карла I в Англии (царь Алексей запретил англичанам торговать внутри России).',big:true,ch:'Глава III. Россия при первых Романовых',p:'§ 32, § 35, § 40–41'},
+  {d:'1653',y:1653,e:'Начало церковной реформы патриарха Никона и церковный раскол',h:'Троеперстие вместо двоеперстия — общество разделилось на «никониан» и старообрядцев (Аввакум).',big:false,ch:'Глава III. Россия при первых Романовых',p:'§ 38–39'},
+  {d:'1654',y:1654,e:'Переяславская рада: воссоединение Левобережной Малороссии с Россией',h:'Войско Запорожское во главе с Богданом Хмельницким присягает «под высокую руку» русского царя.',big:true,ch:'Глава III. Россия при первых Романовых',p:'§ 42–43'},
+  {d:'1662',y:1662,e:'Медный бунт в Москве (25 июля)',h:'Дешёвые медные деньги вместо серебра вызвали дороговизну, бунт горожан и расправу в Коломенском.',big:true,ch:'Глава III. Россия при первых Романовых',p:'§ 40–41'},
+  {d:'1670',y:1670,e:'Крестьянско-казацкое восстание под предводительством Степана Разина (1670–1671)',h:'С Дона на Волгу — взятие Астрахани и Царицына, но поражение от царских войск под Симбирском.',big:true,ch:'Глава III. Россия при первых Романовых',p:'§ 40–41'},
+  {d:'1682',y:1682,e:'Отмена местничества при Фёдоре Алексеевиче и сожжение протопопа Аввакума',h:'Боярские родословные книги торжественно сожгли: теперь служба по заслугам, а не только по знатности.',big:false,ch:'Глава III. Россия при первых Романовых',p:'§ 38–39, § 45'},
+  {d:'1689',y:1689,e:'Нерчинский договор — первый мирный и торговый договор России с Китаем',h:'После героической обороны Албазина границу провели по Аргуни, но открыли мирную торговлю с Цин.',w:'В это время в мире (1688–1689): Славная революция и Билль о правах в Англии.',big:true,ch:'Глава III. Россия при первых Романовых',p:'§ 44'}
+];
+
+var COL={'Глава I':'#5E9FE8','Глава II':'#E56458','Глава III':'#46A171'};
+function col(c){for(var k in COL)if(c.indexOf(k)===0)return COL[k];return '#7D7A75'}
+
+// Strict isolated localStorage key
+var KEY='hist7.russia.lenta.v1',known={};
+try{var raw=JSON.parse(localStorage.getItem(KEY)||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw))known=raw;}catch(e){known={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}}
+
+var chs=[];D.forEach(function(x){if(chs.indexOf(x.ch)<0)chs.push(x.ch)});
+var filter='all',mode='read';
+var fl=document.getElementById('filt'),view=document.getElementById('view'),stat=document.getElementById('stat');
+
+function chips(){
+  fl.innerHTML='';
+  if(mode==='game')return;
+  var opts=[['all','Все'],['big','⭐ Главные вехи']].concat(chs.map(function(c){return [c,c.replace(/^Глава\s+/,'')]}));
+  opts.forEach(function(c){
+    var b=document.createElement('button');
+    b.className='chip'+(filter===c[0]?' on':'');
+    b.textContent=c[1];
+    b.onclick=function(){filter=c[0];chips();render()};
+    fl.appendChild(b);
+  });
+}
+
+function list(){
+  return D.filter(function(x){
+    if(filter==='all')return true;
+    if(filter==='big')return x.big;
+    return x.ch===filter;
+  });
+}
+
+function render(){
+  if(mode==='game')return game();
+  var L=list();
+  var kn=L.filter(function(x){return known[x.y+'_'+x.d]}).length;
+  stat.textContent='Дат в выборке: '+L.length+' · выучено: '+kn;
+  view.innerHTML='';
+  var ax=document.createElement('div');ax.className='axis';
+  L.forEach(function(x){
+    var id=x.y+'_'+x.d;
+    var d=document.createElement('div');
+    d.className='ev'+(x.big?' big':'')+(known[id]?' k':'');
+    d.style.setProperty('--c',col(x.ch));
+
+    var yr=document.createElement('span');yr.className='yr';yr.textContent=x.d;
+    d.appendChild(yr);
+
+    var top=document.createElement('div');top.className='ev-top';
+    var body=document.createElement('div');body.className='ev-body';
+    var title=document.createElement('div');
+    if(mode==='test')title.className='cover';
+    title.setAttribute('data-t','1');
+    title.textContent=x.e;
+    var par=document.createElement('span');par.className='ev-par';par.textContent=x.p+(x.big?' · ★ ключевая веха':'');
+    body.appendChild(title);body.appendChild(par);
+
+    var btn=document.createElement('button');btn.className='known';
+    btn.textContent=known[id]?'✓ знаю':'знаю?';
+    btn.onclick=function(ev){ev.stopPropagation();known[id]=!known[id];save();render()};
+
+    top.appendChild(body);top.appendChild(btn);
+    d.appendChild(top);
+
+    var hk=document.createElement('div');hk.className='hk';
+    var b=document.createElement('b');b.textContent='Зацепка: ';
+    hk.appendChild(b);hk.appendChild(document.createTextNode(x.h));
+    if(x.w){
+      var w=document.createElement('div');w.className='world';w.textContent='🌍 '+x.w;
+      hk.appendChild(w);
+    }
+    d.appendChild(hk);
+
+    d.onclick=function(){
+      title.classList.remove('cover');
+      d.classList.toggle('open');
+    };
+    ax.appendChild(d);
+  });
+  view.appendChild(ax);
+}
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var sc=0,tot=0;
+
+function game(){
+  var src=list();if(src.length<4)src=D;
+  var x=src[Math.floor(Math.random()*src.length)];
+  var ys=[x.d];
+  var pool=shuffle(D.filter(function(z){return z.d!==x.d&&Math.abs(z.y-x.y)<55}));
+  if(pool.length<3)pool=shuffle(D.filter(function(z){return z.d!==x.d}));
+  for(var i=0;ys.length<4&&i<pool.length;i++)if(ys.indexOf(pool[i].d)<0)ys.push(pool[i].d);
+  ys=shuffle(ys);
+
+  stat.textContent='Верно: '+sc+' из '+tot;
+  view.innerHTML='';
+  var g=document.createElement('div');g.className='game';
+  var q=document.createElement('div');q.style.cssText='font-size:18px;font-weight:600;margin-bottom:8px';q.textContent=x.e;
+  var o=document.createElement('div');
+  var fb=document.createElement('div');fb.setAttribute('aria-live','polite');fb.style.marginTop='10px';
+  g.appendChild(q);g.appendChild(o);g.appendChild(fb);
+  view.appendChild(g);
+
+  var done=false;
+  ys.forEach(function(y){
+    var b=document.createElement('button');b.className='opt';b.textContent=y;
+    b.onclick=function(){
+      if(done)return;done=true;tot++;
+      var good=y===x.d;if(good)sc++;
+      b.classList.add(good?'ok':'bad');
+      [].forEach.call(o.children,function(c){if(c.textContent===x.d)c.classList.add('ok')});
+      fb.textContent='';
+      var msg=document.createElement('div');msg.style.fontWeight='600';
+      msg.textContent=(good?'✅ Верно! ':'❌ Нет, правильная дата — '+x.d+'. ');
+      var hint=document.createElement('div');hint.style.cssText='color:var(--tx2);margin:4px 0 8px';hint.textContent=x.h;
+      var nx=document.createElement('button');nx.className='btn';nx.textContent='Дальше →';nx.onclick=game;
+      fb.appendChild(msg);fb.appendChild(hint);fb.appendChild(nx);
+      stat.textContent='Верно: '+sc+' из '+tot;
+    };
+    o.appendChild(b);
+  });
+}
+
+document.querySelectorAll('#modes .tab').forEach(function(t){
+  t.onclick=function(){
+    document.querySelectorAll('#modes .tab').forEach(function(x){x.classList.toggle('on',x===t)});
+    mode=t.dataset.m;
+    chips();
+    render();
+  };
+});
+
+chips();
+render();
+})();
+</script>
+</body>
+</html>

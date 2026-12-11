@@ -1,0 +1,518 @@
+/* Стили раздела «История России · 7 класс» — опираются на переменные ../style.css */
+
+.russia-ach[hidden],
+.russia-lesson-ach[hidden],
+.russia-story[hidden],
+.russia-story-body[hidden],
+.russia-check-status[hidden],
+.russia-craft-fb[hidden],
+.russia-craft-reward[hidden] {
+  display: none !important;
+}
+
+/* Хаб курса (index.html) */
+.russia-ach {
+  margin: 18px 0 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--gr);
+  background: var(--grS);
+  border-radius: 12px;
+}
+.russia-ach-head {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gr);
+  margin-bottom: 10px;
+}
+.russia-ach-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.russia-ach-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  color: var(--tx);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.russia-ach-pill:hover {
+  border-color: var(--bl);
+}
+
+/* Шапка урока: статус + кнопки карты/ленты */
+.russia-lesson-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+.russia-lesson-bar .status {
+  margin: 0;
+}
+.russia-lesson-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.russia-lesson-ach {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--gr);
+  background: var(--grS);
+  border-radius: 12px;
+  font-size: 15px;
+}
+.russia-lesson-ach .russia-ach-ico {
+  font-size: 24px;
+  line-height: 1;
+}
+.russia-lesson-ach.is-new {
+  box-shadow: 0 0 0 2px var(--grS);
+}
+
+/* Плашка TL;DR */
+.russia-tldr {
+  border-left: 4px solid var(--bl);
+  background: var(--sf);
+  border-radius: 0 12px 12px 0;
+  padding: 12px 16px;
+  margin: 12px 0 18px;
+  font-size: 15px;
+}
+.russia-tldr b {
+  color: var(--bl);
+}
+.russia-tldr ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.russia-tldr li {
+  margin: 4px 0;
+  line-height: 1.5;
+}
+.russia-tldr p {
+  margin: 6px 0 0;
+}
+
+/* Сторис-режим */
+main.russia .history-part.russia-story-on > .russia-tldr,
+main.russia .history-part.russia-story-on > p,
+main.russia .history-part.russia-story-on > .callout {
+  display: none;
+}
+
+.russia-story {
+  margin: 14px 0 18px;
+  border: 1px solid var(--bd);
+  background: var(--sf);
+  border-radius: 14px;
+  padding: 14px;
+}
+.story-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.story-dot {
+  flex: 1;
+  min-height: 10px;
+  height: 10px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+.story-dot::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sf2);
+  border: 1px solid var(--bd);
+  transition: background .15s, border-color .15s;
+}
+.story-dot.done::before {
+  background: var(--blS);
+  border-color: var(--bl);
+}
+.story-dot.active::before {
+  background: var(--bl);
+  border-color: var(--bl);
+}
+.story-card {
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+}
+main.russia .story-card .story-card-p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.story-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.story-btn {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--tx);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.story-btn:hover:not(:disabled) {
+  border-color: var(--bl);
+}
+.story-btn:disabled {
+  opacity: .4;
+  cursor: default;
+}
+.story-counter {
+  font-size: 14px;
+  color: var(--tx2);
+  font-weight: 600;
+}
+.story-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border: 1px dashed var(--bd);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--bl);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.story-toggle:hover {
+  background: var(--blS);
+  border-color: var(--bl);
+}
+
+/* Инлайн-квиз и «Верю / Не верю» */
+.russia-check-slot:empty {
+  display: none;
+}
+.russia-check {
+  margin: 18px 0 6px;
+  border: 1px solid var(--bd);
+  background: var(--sf);
+  border-radius: 12px;
+  padding: 16px;
+}
+.russia-check-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--sf2);
+  color: var(--tx2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.russia-tf .russia-check-tag {
+  background: var(--orS);
+  color: var(--or);
+}
+.russia-tf .opts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.russia-tf .opt {
+  justify-content: center;
+  font-weight: 600;
+}
+main.russia .russia-check-status {
+  margin: 10px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.russia-check-status.ok {
+  color: var(--gr);
+}
+.russia-check-status.bad {
+  color: var(--rd);
+}
+.russia-check-status.hint {
+  color: var(--or);
+}
+
+/* Сводка квиза */
+.russia-quiz-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--sf);
+}
+.russia-quiz-score {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--tx2);
+}
+.russia-quiz-score.done {
+  color: var(--gr);
+}
+.russia-quiz-score.warn {
+  color: var(--or);
+}
+.russia-quiz-retry {
+  border: 1px solid var(--bd);
+}
+
+/* Верстак эпохи (craft) */
+.russia-craft {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  background: var(--sf);
+}
+.russia-craft h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+.russia-craft-goal {
+  margin: 0 0 8px;
+  color: var(--tx2);
+}
+.russia-craft-count {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bl);
+}
+.craft-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.craft-item {
+  min-height: 44px;
+  padding: 10px 14px;
+  text-align: left;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--tx);
+  font: inherit;
+  cursor: pointer;
+}
+.craft-item:hover:not(:disabled) {
+  border-color: var(--bl);
+}
+.craft-item.ok {
+  background: var(--grS);
+  border-color: var(--gr);
+  font-weight: 600;
+}
+.craft-item.bad {
+  background: var(--rdS);
+  border-color: var(--rd);
+}
+.craft-item:disabled {
+  cursor: default;
+}
+.russia-craft-fb {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.russia-craft-fb.ok {
+  background: var(--grS);
+  color: var(--gr);
+}
+.russia-craft-fb.bad {
+  background: var(--rdS);
+  color: var(--rd);
+}
+.russia-craft-reward {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--gr);
+  background: var(--grS);
+  color: var(--gr);
+  font-weight: 700;
+}
+.russia-craft-reset {
+  margin-top: 12px;
+  border: 1px solid var(--bd);
+}
+
+/* Ветвящийся квест (quest) */
+.russia-quest {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  background: var(--sf);
+}
+.russia-quest h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+.quest-step {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+}
+.quest-text {
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+.quest-choices {
+  display: grid;
+  gap: 8px;
+}
+.quest-choice {
+  min-height: 44px;
+  padding: 10px 14px;
+  text-align: left;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--tx);
+  font: inherit;
+  cursor: pointer;
+}
+.quest-choice:hover {
+  border-color: var(--bl);
+  background: var(--blS);
+}
+.russia-quest-res {
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.russia-quest-res.ok {
+  border: 1px solid var(--gr);
+  background: var(--grS);
+  color: var(--gr);
+}
+.russia-quest-res.bad {
+  border: 1px solid var(--rd);
+  background: var(--rdS);
+  color: var(--rd);
+}
+.quest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quest-actions .btn {
+  border: 1px solid var(--bd);
+}
+
+/* Видео-подсказка */
+.russia-video-q {
+  margin: 8px 0;
+  word-break: break-word;
+}
+.russia-video-q code {
+  background: var(--sf2);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.russia-video-note {
+  margin: 8px 0;
+  color: var(--tx2);
+  font-size: 14px;
+}
+
+/* Адаптивность для мобильных (включая 390px) */
+@media (max-width: 600px) {
+  main.russia {
+    padding: 20px 16px 72px;
+  }
+  .hero {
+    gap: 12px;
+  }
+  .hero b {
+    font-size: 32px;
+  }
+  .quick .btn,
+  .russia-lesson-tools .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .russia-tf .opts,
+  .craft-items {
+    grid-template-columns: 1fr;
+  }
+  .russia-quiz-summary {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .russia-quiz-retry {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Печать: раскрывает весь текст и скрывает интерактивные виджеты */
+@media print {
+  main.russia .history-part.russia-story-on > .russia-tldr,
+  main.russia .history-part.russia-story-on > p {
+    display: block !important;
+  }
+  main.russia .history-part.russia-story-on > .callout {
+    display: flex !important;
+  }
+  .russia-story,
+  .russia-check-slot,
+  .russia-quiz-summary,
+  #russia-craft-slot,
+  #russia-quest-slot,
+  .russia-video,
+  .russia-lesson-bar,
+  .russia-lesson-ach,
+  .russia-links,
+  .russia-ach,
+  .quick,
+  .pager {
+    display: none !important;
+  }
+}
