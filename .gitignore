@@ -2,3 +2,7 @@
 *.jks
 *.keystore
 *.pdf
+# Reference materials (presentations, tests, videos) stay local only
+*.mp4
+*.pptx
+*.docx
