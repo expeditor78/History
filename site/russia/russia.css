@@ -1,4 +1,82 @@
-/* Стили раздела «История России · 7 класс» — опираются на переменные ../style.css */
+/* Современное мобильное оформление раздела «История России · 7 класс» */
+
+body.r-app {
+  --tx: #eef2f7;
+  --tx2: #94a3b8;
+  --tx3: #64748b;
+  --bg: #0b0e14;
+  --sf: #121722;
+  --sf2: #192130;
+  --sf3: #222c3f;
+  --bd: rgba(148, 163, 184, 0.16);
+  --bd2: rgba(148, 163, 184, 0.28);
+  --bl: #5b9dff;
+  --bl2: #3b82f6;
+  --blS: rgba(91, 157, 255, 0.14);
+  --gr: #4fd1a5;
+  --grS: rgba(79, 209, 165, 0.14);
+  --or: #f5a65b;
+  --orS: rgba(245, 166, 91, 0.14);
+  --rd: #f0766e;
+  --rdS: rgba(240, 118, 110, 0.14);
+  --glass: rgba(11, 14, 20, 0.82);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  background: var(--bg);
+  color: var(--tx);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-theme=light] body.r-app {
+  --tx: #0f172a;
+  --tx2: #475569;
+  --tx3: #64748b;
+  --bg: #f4f6fa;
+  --sf: #ffffff;
+  --sf2: #eef2f7;
+  --sf3: #e2e8f0;
+  --bd: rgba(15, 23, 42, 0.10);
+  --bd2: rgba(15, 23, 42, 0.18);
+  --bl: #2563eb;
+  --bl2: #1d4ed8;
+  --blS: rgba(37, 99, 235, 0.10);
+  --gr: #0f9f6e;
+  --grS: rgba(15, 159, 110, 0.10);
+  --or: #d97706;
+  --orS: rgba(217, 119, 6, 0.10);
+  --rd: #dc2626;
+  --rdS: rgba(220, 38, 38, 0.10);
+  --glass: rgba(244, 246, 250, 0.86);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-theme=auto] body.r-app {
+    --tx: #0f172a;
+    --tx2: #475569;
+    --tx3: #64748b;
+    --bg: #f4f6fa;
+    --sf: #ffffff;
+    --sf2: #eef2f7;
+    --sf3: #e2e8f0;
+    --bd: rgba(15, 23, 42, 0.10);
+    --bd2: rgba(15, 23, 42, 0.18);
+    --bl: #2563eb;
+    --bl2: #1d4ed8;
+    --blS: rgba(37, 99, 235, 0.10);
+    --gr: #0f9f6e;
+    --grS: rgba(15, 159, 110, 0.10);
+    --or: #d97706;
+    --orS: rgba(217, 119, 6, 0.10);
+    --rd: #dc2626;
+    --rdS: rgba(220, 38, 38, 0.10);
+    --glass: rgba(244, 246, 250, 0.86);
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+}
 
 .russia-ach[hidden],
 .russia-lesson-ach[hidden],
@@ -10,17 +88,279 @@
   display: none !important;
 }
 
-/* Хаб курса (index.html) */
-.russia-ach {
-  margin: 18px 0 22px;
-  padding: 14px 16px;
-  border: 1px solid var(--gr);
-  background: var(--grS);
+/* ============ ВЕРХНЯЯ ПАНЕЛЬ (STICKY TOPBAR) ============ */
+.r-top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  padding: env(safe-area-inset-top) 10px 0;
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--bd);
+}
+.r-top-back,
+.r-top-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
   border-radius: 12px;
+  color: var(--tx);
+  text-decoration: none;
+  background: transparent;
+  transition: background .15s, transform .12s;
+}
+.r-top-back:active,
+.r-top-ico:active {
+  background: var(--sf2);
+  transform: scale(0.94);
+}
+.r-top-ico {
+  font-size: 19px;
+}
+.r-top-t {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.r-top-t small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--bl);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.r-top-t b {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.r-top-act {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-width: 40px;
+  justify-content: flex-end;
+}
+.r-prog {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2.5px;
+  width: 0;
+  background: linear-gradient(90deg, var(--bl), var(--gr));
+  border-radius: 0 2px 2px 0;
+  transition: width .12s ease-out;
+  pointer-events: none;
+}
+
+/* ============ ОСНОВНОЙ КОНТЕЙНЕР ============ */
+main.russia {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+}
+body.r-app[data-history-id=""] main.russia {
+  padding-bottom: calc(108px + env(safe-area-inset-bottom));
+}
+
+/* Кнопки */
+body.r-app .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--bl);
+  color: #fff;
+  border: 1px solid transparent;
+  font-weight: 650;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform .12s, background .15s, border-color .15s;
+}
+body.r-app .btn:active {
+  transform: scale(0.97);
+}
+body.r-app .btn.ghost {
+  background: var(--sf2);
+  color: var(--tx);
+  border-color: var(--bd);
+}
+body.r-app .btn.ghost:hover {
+  border-color: var(--bd2);
+}
+body.r-app .btn.r-cta {
+  background: linear-gradient(135deg, var(--bl), #7c5cff);
+  box-shadow: 0 6px 20px rgba(91, 157, 255, 0.28);
+}
+
+/* ============ ХАБ КУРСА: HERO ============ */
+.r-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 18px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--bd);
+  background:
+    radial-gradient(280px 160px at 92% -10%, rgba(91, 157, 255, 0.22), transparent 70%),
+    radial-gradient(240px 140px at 0% 110%, rgba(79, 209, 165, 0.14), transparent 70%),
+    var(--sf);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.r-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.r-ring-wrap {
+  position: relative;
+  flex: none;
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+}
+.r-ring {
+  width: 82px;
+  height: 82px;
+  transform: rotate(-90deg);
+}
+.r-ring-bg {
+  fill: none;
+  stroke: var(--sf3);
+  stroke-width: 7;
+}
+.r-ring-fg {
+  fill: none;
+  stroke: var(--gr);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset .45s cubic-bezier(.22, 1, .36, 1);
+}
+.r-ring-wrap b {
+  position: absolute;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.r-hero-meta {
+  flex: 1;
+  min-width: 0;
+}
+.r-kicker {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bl);
+  margin-bottom: 4px;
+}
+.r-hero h1 {
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+.r-hero-sub {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: var(--tx2);
+}
+.r-hero-sub strong {
+  color: var(--tx);
+}
+.r-hero .bar.big {
+  height: 6px;
+  background: var(--sf3);
+  border-radius: 999px;
+}
+.r-hero .bar.big i {
+  background: linear-gradient(90deg, var(--bl), var(--gr));
+}
+.r-hero .lead {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--tx2);
+  margin: 0 0 16px;
+}
+.r-hero .quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.r-hero .quick .r-cta {
+  grid-column: 1 / -1;
+  white-space: nowrap;
+}
+.r-hero .quick .btn {
+  white-space: nowrap;
+}
+
+/* ============ НАВИГАЦИЯ ПО ГЛАВАМ (ЧИПСЫ) ============ */
+.r-ch-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 6px;
+  margin: 8px 0 18px;
+  scrollbar-width: none;
+}
+.r-ch-nav::-webkit-scrollbar {
+  display: none;
+}
+.r-ch-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--bd);
+  background: var(--sf);
+  color: var(--tx);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 650;
+  transition: border-color .15s, background .15s;
+}
+.r-ch-pill:active {
+  background: var(--blS);
+  border-color: var(--bl);
+  color: var(--bl);
+}
+
+/* ============ ДОСТИЖЕНИЯ ============ */
+.russia-ach {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(79, 209, 165, 0.35);
+  background: var(--grS);
+  border-radius: var(--r-md);
 }
 .russia-ach-head {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--gr);
   margin-bottom: 10px;
 }
@@ -33,82 +373,383 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 38px;
-  padding: 6px 12px;
+  min-height: 34px;
+  padding: 4px 12px;
   border-radius: 999px;
   border: 1px solid var(--bd);
-  background: var(--bg);
+  background: var(--sf);
   color: var(--tx);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
 }
-.russia-ach-pill:hover {
-  border-color: var(--bl);
+
+/* ============ ГЛАВЫ И КАРТОЧКИ УРОКОВ ============ */
+.r-chapter {
+  --ca: var(--bl);
+  margin-top: 28px;
+  scroll-margin-top: 72px;
+}
+.r-chapter[data-ch="2"] { --ca: #f08060; }
+.r-chapter[data-ch="3"] { --ca: #4fd1a5; }
+.r-ch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.r-ch-num {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ca);
+  background: color-mix(in srgb, var(--ca) 14%, transparent);
+}
+.r-chapter h2 {
+  margin: 6px 0 10px;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.r-ch-sum p {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--tx2);
 }
 
-/* Шапка урока: статус + кнопки карты/ленты */
+.r-chapter .grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+body.r-app .card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--bd);
+  border-radius: var(--r-md);
+  background: var(--sf);
+  color: var(--tx);
+  text-decoration: none;
+  transition: transform .12s, border-color .15s, background .15s;
+}
+body.r-app .card:hover {
+  border-color: var(--bd2);
+}
+body.r-app .card:active {
+  transform: scale(0.985);
+  background: var(--sf2);
+}
+body.r-app .card .ci {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  background: var(--sf2);
+  border: 1px solid var(--bd);
+}
+body.r-app .card[data-s="3"] .ci {
+  background: var(--grS);
+  border-color: rgba(79, 209, 165, 0.35);
+}
+body.r-app .card[data-s="1"] .ci {
+  background: var(--orS);
+  border-color: rgba(245, 166, 91, 0.35);
+}
+.cbody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cp {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ca);
+  letter-spacing: 0.03em;
+}
+body.r-app .card .ct {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.cmeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+}
+body.r-app .card .badge {
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 2px 9px;
+  border-radius: 999px;
+  min-height: 0;
+  border: 1px solid var(--bd);
+  background: var(--sf2);
+  color: var(--tx2);
+}
+.cpage {
+  font-size: 11.5px;
+  color: var(--tx3);
+}
+.carr {
+  flex: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--tx3);
+  padding-left: 2px;
+}
+
+/* ============ НИЖНЯЯ НАВИГАЦИЯ (ТАББАР) ============ */
+.r-tabbar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px;
+  border-radius: 20px;
+  border: 1px solid var(--bd2);
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+}
+.r-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  border-radius: 14px;
+  color: var(--tx2);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background .15s, color .15s;
+}
+.r-tab span {
+  font-size: 18px;
+  line-height: 1;
+}
+.r-tab.on {
+  color: var(--bl);
+  background: var(--blS);
+}
+
+/* ============ ШАПКА УРОКА ============ */
+.r-lhead {
+  padding: 6px 0 8px;
+}
+.r-lhead-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.r-lhead-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: var(--sf);
+  border: 1px solid var(--bd);
+}
+.r-lhead h1 {
+  font-size: 26px;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+.r-lhead .lead {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--tx2);
+  margin: 0;
+}
+
 .russia-lesson-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin: 12px 0 20px;
+  gap: 10px;
+  margin: 14px 0 16px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--bd);
+  background: var(--sf);
 }
 .russia-lesson-bar .status {
   margin: 0;
+  gap: 8px;
+}
+.russia-lesson-bar .hint {
+  font-size: 12px;
+  color: var(--tx3);
+}
+.russia-lesson-bar .st {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13.5px;
 }
 .russia-lesson-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
+}
+.russia-lesson-tools .btn {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 10px;
 }
 
 .russia-lesson-ach {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   padding: 12px 16px;
-  border: 1px solid var(--gr);
+  border: 1px solid rgba(79, 209, 165, 0.45);
   background: var(--grS);
-  border-radius: 12px;
-  font-size: 15px;
+  border-radius: var(--r-md);
+  font-size: 14.5px;
 }
 .russia-lesson-ach .russia-ach-ico {
-  font-size: 24px;
+  font-size: 26px;
   line-height: 1;
 }
-.russia-lesson-ach.is-new {
-  box-shadow: 0 0 0 2px var(--grS);
+
+/* ============ НАВИГАЦИЯ ПО ПУНКТАМ ============ */
+body.r-app .history-nav {
+  border-radius: var(--r-md);
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  padding: 10px 12px;
+  margin: 12px 0 18px;
+  gap: 8px;
+}
+body.r-app .history-nav label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tx3);
+}
+body.r-app .history-nav select {
+  background: var(--sf2);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  color: var(--tx);
+  font-weight: 600;
+}
+body.r-app .history-nav button {
+  background: var(--sf2);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13.5px;
+  min-height: 40px;
+  padding: 0 14px;
+}
+body.r-app .history-nav button[aria-pressed="true"] {
+  background: var(--blS);
+  border-color: var(--bl);
+  color: var(--bl);
 }
 
-/* Плашка TL;DR */
+/* ============ ПУНКТ УРОКА ============ */
+.history-part h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 21px;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  margin: 22px 0 14px;
+  scroll-margin-top: 72px;
+}
+.r-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 9px;
+  background: var(--blS);
+  color: var(--bl);
+  font-size: 14px;
+  font-weight: 800;
+}
+main.russia .history-part p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+
+/* TL;DR */
 .russia-tldr {
-  border-left: 4px solid var(--bl);
-  background: var(--sf);
-  border-radius: 0 12px 12px 0;
-  padding: 12px 16px;
-  margin: 12px 0 18px;
-  font-size: 15px;
+  border: 1px solid rgba(91, 157, 255, 0.25);
+  border-left: 3px solid var(--bl);
+  background: var(--blS);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  margin: 12px 0 16px;
+  font-size: 14.5px;
 }
 .russia-tldr b {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--bl);
 }
 .russia-tldr ul {
-  margin: 8px 0 0;
-  padding-left: 20px;
+  margin: 6px 0 0;
+  padding-left: 18px;
 }
 .russia-tldr li {
-  margin: 4px 0;
-  line-height: 1.5;
+  margin: 5px 0;
+  line-height: 1.48;
 }
 .russia-tldr p {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
 }
 
-/* Сторис-режим */
+/* Callout */
+body.r-app .callout {
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-left: 3px solid var(--or);
+  border-radius: var(--r-sm);
+  padding: 14px;
+  margin: 16px 0;
+}
+body.r-app .callout .ico {
+  font-size: 20px;
+}
+
+/* ============ СТОРИС-КАРТОЧКИ ============ */
 main.russia .history-part.russia-story-on > .russia-tldr,
 main.russia .history-part.russia-story-on > p,
 main.russia .history-part.russia-story-on > .callout {
@@ -116,403 +757,459 @@ main.russia .history-part.russia-story-on > .callout {
 }
 
 .russia-story {
-  margin: 14px 0 18px;
+  margin: 12px 0 18px;
   border: 1px solid var(--bd);
   background: var(--sf);
-  border-radius: 14px;
+  border-radius: var(--r-lg);
   padding: 14px;
+  box-shadow: var(--shadow);
+  touch-action: pan-y;
 }
 .story-dots {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   margin-bottom: 12px;
 }
 .story-dot {
   flex: 1;
-  min-height: 10px;
-  height: 10px;
-  padding: 10px 0;
+  height: 22px;
+  padding: 8px 0;
   border: 0;
   background: transparent;
   cursor: pointer;
-  position: relative;
 }
 .story-dot::before {
   content: "";
   display: block;
   width: 100%;
-  height: 6px;
+  height: 4px;
   border-radius: 999px;
-  background: var(--sf2);
-  border: 1px solid var(--bd);
-  transition: background .15s, border-color .15s;
+  background: var(--sf3);
+  transition: background .2s;
 }
 .story-dot.done::before {
-  background: var(--blS);
-  border-color: var(--bl);
+  background: rgba(91, 157, 255, 0.55);
 }
 .story-dot.active::before {
   background: var(--bl);
-  border-color: var(--bl);
 }
 .story-card {
-  background: var(--bg);
+  background:
+    radial-gradient(240px 140px at 100% 0%, rgba(91, 157, 255, 0.12), transparent 70%),
+    var(--sf2);
   border: 1px solid var(--bd);
-  border-radius: 12px;
-  padding: 16px;
-  min-height: 96px;
+  border-radius: var(--r-md);
+  padding: 20px 18px;
+  min-height: 150px;
   display: flex;
   align-items: center;
 }
 main.russia .story-card .story-card-p {
   margin: 0;
   font-size: 16.5px;
-  line-height: 1.6;
+  line-height: 1.58;
+  animation: rFadeUp .22s ease-out;
 }
 .story-nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
   margin-top: 12px;
 }
 .story-btn {
-  min-width: 56px;
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--bd);
-  border-radius: 10px;
-  background: var(--bg);
+  border-radius: 12px;
+  background: var(--sf2);
   color: var(--tx);
   font: inherit;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   cursor: pointer;
+  transition: background .12s, transform .1s, border-color .15s;
 }
-.story-btn:hover:not(:disabled) {
-  border-color: var(--bl);
+.story-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  background: var(--sf3);
 }
 .story-btn:disabled {
-  opacity: .4;
+  opacity: .35;
   cursor: default;
 }
 .story-counter {
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 700;
   color: var(--tx2);
-  font-weight: 600;
+  padding: 0 8px;
+}
+.story-swipe-hint {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--tx3);
 }
 .story-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 44px;
-  margin-top: 10px;
-  padding: 8px 14px;
-  border: 1px dashed var(--bd);
-  border-radius: 10px;
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 1px dashed var(--bd2);
+  border-radius: 12px;
   background: transparent;
   color: var(--bl);
   font: inherit;
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
 }
-.story-toggle:hover {
-  background: var(--blS);
-  border-color: var(--bl);
+
+@keyframes rFadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Инлайн-квиз и «Верю / Не верю» */
-.russia-check-slot:empty {
-  display: none;
-}
+/* ============ КВИЗЫ, ВЕРЮ/НЕ ВЕРЮ ============ */
+.russia-check-slot:empty { display: none; }
 .russia-check {
-  margin: 18px 0 6px;
+  margin: 16px 0 6px;
   border: 1px solid var(--bd);
   background: var(--sf);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   padding: 16px;
 }
 .russia-check-tag {
-  display: inline-block;
-  margin-bottom: 8px;
-  padding: 2px 10px;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: var(--sf2);
-  color: var(--tx2);
-  font-size: 12.5px;
-  font-weight: 600;
+  background: var(--blS);
+  color: var(--bl);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 .russia-tf .russia-check-tag {
   background: var(--orS);
   color: var(--or);
+}
+body.r-app .opt {
+  background: var(--sf2);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+body.r-app .opt:active:not(:disabled) {
+  transform: scale(0.985);
+}
+body.r-app .opt.ok { background: var(--grS); border-color: var(--gr); }
+body.r-app .opt.bad { background: var(--rdS); border-color: var(--rd); }
+body.r-app .expl {
+  background: var(--sf2);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tx2);
 }
 .russia-tf .opts {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .russia-tf .opt {
   justify-content: center;
-  font-weight: 600;
+  font-weight: 700;
 }
 main.russia .russia-check-status {
   margin: 10px 0 0;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
 }
-.russia-check-status.ok {
-  color: var(--gr);
-}
-.russia-check-status.bad {
-  color: var(--rd);
-}
-.russia-check-status.hint {
-  color: var(--or);
-}
+.russia-check-status.ok { color: var(--gr); }
+.russia-check-status.bad { color: var(--rd); }
+.russia-check-status.hint { color: var(--or); }
 
-/* Сводка квиза */
 .russia-quiz-summary {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
   margin: 18px 0;
   padding: 14px 16px;
   border: 1px solid var(--bd);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   background: var(--sf);
 }
-.russia-quiz-score {
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--tx2);
-}
-.russia-quiz-score.done {
-  color: var(--gr);
-}
-.russia-quiz-score.warn {
-  color: var(--or);
-}
-.russia-quiz-retry {
-  border: 1px solid var(--bd);
-}
+.russia-quiz-score { font-weight: 600; font-size: 14.5px; color: var(--tx2); }
+.russia-quiz-score.done { color: var(--gr); }
+.russia-quiz-score.warn { color: var(--or); }
 
-/* Верстак эпохи (craft) */
-.russia-craft {
-  margin: 20px 0;
+/* ============ ВЕРСТАК И КВЕСТ ============ */
+.russia-craft,
+.russia-quest {
+  margin: 18px 0;
   padding: 16px;
   border: 1px solid var(--bd);
-  border-radius: 14px;
+  border-radius: var(--r-lg);
   background: var(--sf);
 }
-.russia-craft h3 {
-  margin: 0 0 8px;
-  font-size: 19px;
+.russia-craft h3,
+.russia-quest h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
 }
-.russia-craft-goal {
-  margin: 0 0 8px;
+.russia-craft-goal,
+.quest-text {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--tx2);
 }
 .russia-craft-count {
   margin: 0 0 12px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   color: var(--bl);
 }
 .craft-items {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 10px;
+  grid-template-columns: 1fr;
+  gap: 8px;
 }
-.craft-item {
-  min-height: 44px;
-  padding: 10px 14px;
+.craft-item,
+.quest-choice {
+  min-height: 46px;
+  padding: 12px 14px;
   text-align: left;
   border: 1px solid var(--bd);
-  border-radius: 10px;
-  background: var(--bg);
+  border-radius: 12px;
+  background: var(--sf2);
   color: var(--tx);
   font: inherit;
+  font-size: 14.5px;
+  line-height: 1.38;
   cursor: pointer;
+  transition: border-color .15s, background .15s, transform .1s;
 }
-.craft-item:hover:not(:disabled) {
-  border-color: var(--bl);
+.craft-item:active:not(:disabled),
+.quest-choice:active {
+  transform: scale(0.985);
 }
-.craft-item.ok {
-  background: var(--grS);
-  border-color: var(--gr);
-  font-weight: 600;
+.craft-item.ok { background: var(--grS); border-color: var(--gr); font-weight: 650; }
+.craft-item.bad { background: var(--rdS); border-color: var(--rd); }
+.craft-item:disabled { cursor: default; }
+.quest-step {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bl);
 }
-.craft-item.bad {
-  background: var(--rdS);
-  border-color: var(--rd);
-}
-.craft-item:disabled {
-  cursor: default;
-}
+.quest-choices { display: grid; gap: 8px; }
 .russia-craft-fb {
   margin: 12px 0 0;
   padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 14.5px;
-  font-weight: 600;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
 }
-.russia-craft-fb.ok {
+.russia-craft-fb.ok,
+.russia-craft-reward,
+.russia-quest-res.ok {
   background: var(--grS);
   color: var(--gr);
+  border: 1px solid rgba(79, 209, 165, 0.35);
 }
-.russia-craft-fb.bad {
+.russia-craft-fb.bad,
+.russia-quest-res.bad {
   background: var(--rdS);
   color: var(--rd);
+  border: 1px solid rgba(240, 118, 110, 0.35);
 }
-.russia-craft-reward {
+.russia-craft-reward,
+.russia-quest-res {
   margin: 12px 0 0;
   padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--gr);
-  background: var(--grS);
-  color: var(--gr);
+  border-radius: 12px;
   font-weight: 700;
 }
-.russia-craft-reset {
-  margin-top: 12px;
-  border: 1px solid var(--bd);
-}
+.russia-craft-reset { margin-top: 12px; width: 100%; }
+.quest-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
-/* Ветвящийся квест (quest) */
-.russia-quest {
-  margin: 20px 0;
-  padding: 16px;
+/* ============ ШПАРГАЛКА, ПРОВЕРЬ СЕБЯ, ВИДЕО ============ */
+body.r-app details {
   border: 1px solid var(--bd);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   background: var(--sf);
+  margin: 10px 0;
+  overflow: hidden;
 }
-.russia-quest h3 {
-  margin: 0 0 8px;
-  font-size: 19px;
+body.r-app summary {
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.38;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
-.quest-step {
-  margin: 0 0 6px;
-  font-size: 13px;
-  font-weight: 600;
+body.r-app summary::-webkit-details-marker { display: none; }
+body.r-app summary::after {
+  content: "›";
+  flex: none;
+  font-size: 20px;
+  color: var(--tx3);
+  transition: transform .2s;
+}
+body.r-app details[open] > summary::after {
+  transform: rotate(90deg);
+}
+body.r-app .dbody {
+  padding: 0 16px 14px;
+  font-size: 15px;
+  line-height: 1.58;
   color: var(--tx2);
 }
-.quest-text {
-  margin: 0 0 14px;
-  line-height: 1.55;
+body.r-app .dbody b { color: var(--tx); }
+.r-checks { margin-top: 22px; }
+.r-checks > h3 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--tx3);
+  margin: 0 0 8px 4px;
 }
-.quest-choices {
-  display: grid;
-  gap: 8px;
-}
-.quest-choice {
-  min-height: 44px;
-  padding: 10px 14px;
-  text-align: left;
-  border: 1px solid var(--bd);
-  border-radius: 10px;
-  background: var(--bg);
-  color: var(--tx);
-  font: inherit;
-  cursor: pointer;
-}
-.quest-choice:hover {
-  border-color: var(--bl);
-  background: var(--blS);
-}
-.russia-quest-res {
-  padding: 12px 14px;
-  border-radius: 10px;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
-.russia-quest-res.ok {
-  border: 1px solid var(--gr);
-  background: var(--grS);
-  color: var(--gr);
-}
-.russia-quest-res.bad {
-  border: 1px solid var(--rd);
-  background: var(--rdS);
-  color: var(--rd);
-}
-.quest-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.quest-actions .btn {
-  border: 1px solid var(--bd);
-}
-
-/* Видео-подсказка */
-.russia-video-q {
-  margin: 8px 0;
-  word-break: break-word;
-}
+.russia-video-q { margin: 8px 0; word-break: break-word; }
 .russia-video-q code {
   background: var(--sf2);
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 13.5px;
+  color: var(--tx);
 }
-.russia-video-note {
-  margin: 8px 0;
-  color: var(--tx2);
-  font-size: 14px;
+.russia-video-note { margin: 8px 0 0; color: var(--tx3); font-size: 13.5px; }
+
+/* ============ НАВИГАЦИЯ МЕЖДУ ПУНКТАМИ И УРОКАМИ ============ */
+body.r-app .history-controls {
+  border-top: 1px solid var(--bd);
+  margin: 22px 0;
+  padding-top: 14px;
+}
+body.r-app .history-controls button {
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  font-weight: 650;
+  min-height: 44px;
+  padding: 0 18px;
+}
+body.r-app .pager {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bd);
+}
+body.r-app .pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: none;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--bd);
+  background: var(--sf);
+  text-decoration: none;
+  color: var(--tx);
+}
+body.r-app .pager a small {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tx3);
+}
+body.r-app .pager a b {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--bl);
+}
+body.r-app .pager a.r-pg-next {
+  text-align: right;
 }
 
-/* Адаптивность для мобильных (включая 390px) */
-@media (max-width: 600px) {
+/* ============ ДЕСКТОП / ПЛАНШЕТ (>= 680px) ============ */
+@media (min-width: 680px) {
   main.russia {
-    padding: 20px 16px 72px;
+    padding: 24px 24px 80px;
   }
-  .hero {
-    gap: 12px;
+  .r-hero {
+    padding: 26px 26px;
   }
-  .hero b {
-    font-size: 32px;
+  .r-hero h1 { font-size: 28px; }
+  .r-hero .quick {
+    grid-template-columns: 1fr auto auto;
   }
-  .quick .btn,
-  .russia-lesson-tools .btn {
-    flex: 1 1 auto;
-    justify-content: center;
+  .r-hero .quick .r-cta {
+    grid-column: auto;
   }
-  .russia-tf .opts,
+  .r-chapter .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .craft-items {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.r-app .pager {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .r-tabbar {
+    max-width: 460px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
   }
   .russia-quiz-summary {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
-  .russia-quiz-retry {
-    width: 100%;
-    justify-content: center;
+  .story-swipe-hint { display: none; }
+}
+
+/* ============ ПЕЧАТЬ И REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+  body.r-app *,
+  body.r-app *::before,
+  body.r-app *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
-/* Печать: раскрывает весь текст и скрывает интерактивные виджеты */
 @media print {
+  .r-top, .r-tabbar, .r-ch-nav, .russia-story, .russia-check-slot,
+  .russia-quiz-summary, #russia-craft-slot, #russia-quest-slot,
+  .russia-video, .russia-lesson-bar, .russia-lesson-ach,
+  .russia-ach, .quick, .pager {
+    display: none !important;
+  }
   main.russia .history-part.russia-story-on > .russia-tldr,
   main.russia .history-part.russia-story-on > p {
     display: block !important;
   }
   main.russia .history-part.russia-story-on > .callout {
     display: flex !important;
-  }
-  .russia-story,
-  .russia-check-slot,
-  .russia-quiz-summary,
-  #russia-craft-slot,
-  #russia-quest-slot,
-  .russia-video,
-  .russia-lesson-bar,
-  .russia-lesson-ach,
-  .russia-links,
-  .russia-ach,
-  .quick,
-  .pager {
-    display: none !important;
   }
 }

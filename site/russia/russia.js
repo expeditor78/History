@@ -117,21 +117,31 @@
     var doneEl = document.getElementById('r-done');
     if (doneEl) doneEl.textContent = String(done);
 
+    var doneTxt = document.getElementById('r-done-txt');
+    if (doneTxt) doneTxt.textContent = String(done);
+
+    var ratio = total ? done / total : 0;
+    var ringEl = document.getElementById('r-ring');
+    if (ringEl) {
+      var circ = 232.48;
+      ringEl.style.strokeDashoffset = String(circ * (1 - ratio));
+    }
+
     var barEl = document.getElementById('r-bar');
-    if (barEl) barEl.style.width = (total ? (done / total) * 100 : 0) + '%';
+    if (barEl) barEl.style.width = (ratio * 100) + '%';
 
     var contEl = document.getElementById('r-cont');
     if (contEl && total > 0) {
       if (nextCard) {
         var sNext = clampStatus(S.st[nextCard.dataset.r]);
+        var cp = nextCard.querySelector('.cp');
         var ct = nextCard.querySelector('.ct');
-        var ctText = ct ? ct.textContent : '';
-        var m = ctText.match(/^(§\s*[\d–]+)/);
+        var m = cp ? cp.textContent.trim() : ((ct ? ct.textContent : '').match(/^(§\s*[\d–]+)/) || [''])[0];
         contEl.href = nextCard.getAttribute('href') || '01.html';
-        contEl.textContent = (sNext ? 'Продолжить' : 'Начать') + ' →' + (m ? ' ' + m[1] : '');
+        contEl.textContent = (sNext ? 'Продолжить' : 'Начать') + (m ? ' ' + m : '') + ' →';
       } else {
         contEl.href = cards[0].getAttribute('href') || '01.html';
-        contEl.textContent = 'Курс пройден · Повторить →';
+        contEl.textContent = 'Пройдено · Повторить →';
       }
     }
 
@@ -194,6 +204,25 @@
     });
   }
   paintStatus();
+
+  // Полоса прогресса чтения в шапке
+  var progEl = document.getElementById('r-prog');
+  if (progEl) {
+    var rafPending = false;
+    function updateProg() {
+      rafPending = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.max(0, Math.min(100, (window.scrollY / max) * 100)) : 0;
+      progEl.style.width = pct.toFixed(1) + '%';
+    }
+    window.addEventListener('scroll', function () {
+      if (!rafPending) {
+        rafPending = true;
+        window.requestAnimationFrame(updateProg);
+      }
+    }, { passive: true });
+    updateProg();
+  }
 
   var data = readJsonScript('russia-lesson-data') || {};
   var sectionMeta = data.section_meta && typeof data.section_meta === 'object' ? data.section_meta : {};
@@ -266,9 +295,36 @@
     navRow.appendChild(counter);
     navRow.appendChild(btnNext);
 
+    var swipeHint = el('p', 'story-swipe-hint', '← Свайпни карточку влево или вправо →');
     body.appendChild(dots);
     body.appendChild(cardEl);
     body.appendChild(navRow);
+    if (cardsList.length > 1) body.appendChild(swipeHint);
+
+    // Поддержка свайпа пальцем на телефоне
+    var touchX = null;
+    var touchY = null;
+    cardEl.addEventListener('touchstart', function (e) {
+      if (!e.touches || !e.touches.length) return;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    cardEl.addEventListener('touchend', function (e) {
+      if (touchX === null || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      var dy = e.changedTouches[0].clientY - touchY;
+      touchX = null;
+      touchY = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && state.cardIdx < cardsList.length - 1) {
+          state.cardIdx++;
+          renderCard();
+        } else if (dx > 0 && state.cardIdx > 0) {
+          state.cardIdx--;
+          renderCard();
+        }
+      }
+    }, { passive: true });
 
     var toggleBtn = el('button', 'story-toggle', 'Показать полный текст пункта');
     toggleBtn.type = 'button';

@@ -1,14 +1,34 @@
-<!doctype html><html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>7 класс</title><link rel="stylesheet" href="style.css"><script src="theme.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#191919"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<style>.start{max-width:720px;margin:0 auto;padding:48px 20px 64px;min-height:100vh;display:flex;flex-direction:column}.start h1{font-size:34px;margin:0 0 8px}.start .lead{margin:0 0 32px}
-.choose{display:grid;gap:16px}.big{display:flex;flex-direction:column;gap:6px;border:1px solid var(--bd);border-radius:16px;padding:24px;text-decoration:none;color:var(--tx);background:var(--sf)}.big:hover,.big:focus-visible{border-color:var(--bl)}
-.big .e{font-size:40px;line-height:1}.big b{font-size:22px}.big span{color:var(--tx2);font-size:15px}
-.foot{margin-top:auto;padding-top:32px;display:flex;justify-content:space-between;align-items:center;color:var(--tx2);font-size:14px}.foot .btn{margin:0}</style></head>
-<body><div class="start"><h1>7 класс</h1><p class="lead">Выберите предмет.</p>
+<!doctype html><html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>7 класс</title><link rel="stylesheet" href="style.css"><script src="theme.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0e14"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+body.st-app{--bg:#0b0e14;--sf:#121722;--sf2:#192130;--bd:rgba(148,163,184,.16);--bd2:rgba(148,163,184,.28);--tx:#eef2f7;--tx2:#94a3b8;--bl:#5b9dff;background:radial-gradient(520px 280px at 88% -6%,rgba(91,157,255,.18),transparent 70%),radial-gradient(420px 240px at 8% 102%,rgba(79,209,165,.12),transparent 70%),var(--bg);color:var(--tx);min-height:100svh;-webkit-font-smoothing:antialiased}
+html[data-theme=light] body.st-app{--bg:#f4f6fa;--sf:#fff;--sf2:#eef2f7;--bd:rgba(15,23,42,.1);--bd2:rgba(15,23,42,.18);--tx:#0f172a;--tx2:#475569;--bl:#2563eb;background:radial-gradient(520px 280px at 88% -6%,rgba(37,99,235,.1),transparent 70%),var(--bg)}
+@media(prefers-color-scheme:light){html[data-theme=auto] body.st-app{--bg:#f4f6fa;--sf:#fff;--sf2:#eef2f7;--bd:rgba(15,23,42,.1);--bd2:rgba(15,23,42,.18);--tx:#0f172a;--tx2:#475569;--bl:#2563eb;background:radial-gradient(520px 280px at 88% -6%,rgba(37,99,235,.1),transparent 70%),var(--bg)}}
+.start{max-width:640px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));min-height:100svh;display:flex;flex-direction:column}
+.st-kick{display:inline-flex;align-self:flex-start;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--bl);background:rgba(91,157,255,.14);margin-bottom:12px}
+.start h1{font-size:32px;line-height:1.12;letter-spacing:-.025em;margin:0 0 8px}
+.start .lead{margin:0 0 26px;font-size:16px;color:var(--tx2)}
+.choose{display:grid;gap:12px}
+.big{position:relative;overflow:hidden;display:flex;flex-direction:row;align-items:center;gap:14px;border:1px solid var(--bd);border-radius:20px;padding:18px 16px;text-decoration:none;color:var(--tx);background:var(--sf);transition:transform .12s,border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.big:hover,.big:focus-visible{border-color:var(--bd2)}
+.big:active{transform:scale(.985);background:var(--sf2)}
+.big .e{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;line-height:1;background:var(--sf2);border:1px solid var(--bd)}
+.big.c-ru .e{background:rgba(245,166,91,.14);border-color:rgba(245,166,91,.28)}
+.big.c-nw .e{background:rgba(91,157,255,.14);border-color:rgba(91,157,255,.28)}
+.big.c-rs .e{background:rgba(79,209,165,.14);border-color:rgba(79,209,165,.28)}
+.big .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.big b{font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.big span.d{color:var(--tx2);font-size:13.5px;line-height:1.42}
+.big .arr{flex:none;font-size:22px;color:var(--tx2);opacity:.65}
+.foot{margin-top:auto;padding-top:28px;display:flex;justify-content:space-between;align-items:center;color:var(--tx2);font-size:13.5px}
+.foot .btn{margin:0;border-radius:12px;border:1px solid var(--bd);background:var(--sf)}
+#inst{margin-top:16px;justify-content:center;border-radius:14px;min-height:48px;background:linear-gradient(135deg,#5b9dff,#7c5cff);border:0;color:#fff;font-weight:700;font-size:15px;box-shadow:0 6px 20px rgba(91,157,255,.28)}
+</style></head>
+<body class="st-app"><div class="start"><span class="st-kick">Учебник · Офлайн</span><h1>7 класс</h1><p class="lead">Выбери предмет — всё работает без интернета.</p>
 <div class="choose">
-<a class="big" href="rus/index.html"><span class="e">📝</span><b>Русский язык</b><span>Причастие, деепричастие, наречие, служебные части речи. Правила, тесты, практикум.</span></a>
-<a class="big" href="index.html"><span class="e">🧭</span><b>История Нового времени</b><span>21 параграф, видеоразборы, лента времени, карты, тесты.</span></a>
-<a class="big" href="russia/index.html"><span class="e">🏰</span><b>История России</b><span>3 главы, §§ 1–48: понятные пересказы простым языком, шпаргалки и самопроверка.</span></a>
+<a class="big c-rs" href="russia/index.html"><span class="e">🏰</span><span class="t"><b>История России</b><span class="d">3 главы, §§ 1–48: карточки, квизы, верстак, интерактивная карта и лента времени.</span></span><span class="arr" aria-hidden="true">›</span></a>
+<a class="big c-nw" href="index.html"><span class="e">🧭</span><span class="t"><b>История Нового времени</b><span class="d">21 параграф, видеоразборы, лента времени, карты, тесты.</span></span><span class="arr" aria-hidden="true">›</span></a>
+<a class="big c-ru" href="rus/index.html"><span class="e">📝</span><span class="t"><b>Русский язык</b><span class="d">Причастие, деепричастие, наречие, служебные части речи. Правила, тесты, практикум.</span></span><span class="arr" aria-hidden="true">›</span></a>
 </div>
 <div class="foot"><a class="btn ghost" href="settings.html">⚙️ Настройки</a><span>Версия 1.21</span></div></div>
-<script>(function(){if(location.hostname==='appassets.androidplatform.net')return;if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('./sw.js').catch(function(){});var dp;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var c=document.querySelector('.choose');if(!c||document.getElementById('inst'))return;var b=document.createElement('button');b.id='inst';b.className='btn';b.style.marginTop='16px';b.style.justifyContent='center';b.textContent='⬇️ Установить как приложение';b.onclick=function(){dp.prompt();dp.userChoice.then(function(){b.remove()})};c.after(b)});window.addEventListener('appinstalled',function(){var b=document.getElementById('inst');if(b)b.remove()})}})();</script></body></html>
+<script>(function(){if(location.hostname==='appassets.androidplatform.net')return;if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('./sw.js').catch(function(){});var dp;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var c=document.querySelector('.choose');if(!c||document.getElementById('inst'))return;var b=document.createElement('button');b.id='inst';b.className='btn';b.textContent='⬇️ Установить как приложение';b.onclick=function(){dp.prompt();dp.userChoice.then(function(){b.remove()})};c.after(b)});window.addEventListener('appinstalled',function(){var b=document.getElementById('inst');if(b)b.remove()})}})();</script></body></html>
